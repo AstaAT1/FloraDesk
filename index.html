@@ -1,16 +1,217 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="./css/style.css">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="icon" href="assets/images/logo-icon.png" type="image/x-icon">
+    <title>FloraDesk</title>
 </head>
-<body>
-    
-    <h1 class="text-5xl bg-amber-300">hi ana</h1>
+
+<body
+    class="bg-[url('/assets/images/background.png')] backdrop-blur sm:backdrop-blur-none bg-cover gap-4 min-h-screen flex flex-col">
+
+    <header
+        class="flex items-center mx-6 lg:mx-18 md:mx-12 my-2 justify-between px-4 py-2 bg-[#ffffff2d] backdrop-blur border border-[#ffffff4f] rounded-2xl">
+
+        <!-- Logo -->
+        <div class="flex items-center">
+            <img src="./assets/images/logo.png" alt="FloraDesk-logo" class="w-30 md:w-38 lg:w-46">
+        </div>
+
+        <div class="flex items-center gap-2 md:gap-4">
+
+            <p
+                class="flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 lg:w-11 lg:h-11 rounded-full bg-[#ffffff2d] text-white">
+                <i class="fa-solid fa-user lg:text-[22px] sm:text-[17px] text-[14px]"></i>
+            </p>
+
+            <button id="add-plant" type="button"
+                class="flex items-center justify-center gap-2 px-3 md:px-5 py-2 border border-[#ffffff2d] rounded-full bg-[#ffffff2d]">
+
+                <i class="fa-solid fa-plus text-[10px] lg:text-[18px] sm:text-[14px] text-white"></i>
+
+                <span class="text-white font-bold text-nowrap text-[10px] sm:text-[14px] lg:text-[18px]">Ajouter une
+                    plante</span>
+
+            </button>
+        </div>
+
+    </header>
+
+    <main>
+        <section class="flex flex-col gap-6 px-4 md:px-8 lg:px-16 py-6">
+
+            <!-- Welcome Section -->
+            <div class="flex flex-col gap-2">
+
+                <h1 class="text-white font-bold text-2xl md:text-3xl lg:text-4xl">
+                    Bienvenue sur
+                    <span class="text-[#b6ed84]">FloraDesk</span>
+                </h1>
+
+                <p class="text-[#f9f9fc] text-sm md:text-base lg:text-lg">
+                    Gérez votre pépinière, suivez vos stocks et prenez soin de vos plantes.
+                </p>
+
+            </div>
+
+            <!-- Dashboard -->
+            <div class="flex flex-col xl:flex-row gap-4">
+
+                <div class="flex flex-col sm:flex-row gap-4 ">
+
+                    <!-- Références -->
+                    <div class="flex items-center gap-4 p-5
+                        bg-[#f9f9fc1d]
+                        border border-[#f9f9fc32] rounded-2xl">
+
+                        <div class="flex items-center justify-center
+                            w-12 h-12  rounded-xl
+                            bg-[#b6ed84] text-green-900 text-xl">
+
+                            <i class="fa-solid fa-database"></i>
+
+                        </div>
+
+                        <div class="flex flex-col gap-1 text-white">
+
+                            <p class="text-sm font-medium">Références</p>
+
+                            <p id="total-references" class="text-3xl font-bold">
+                                24
+                            </p>
+
+                            <p class="text-[#b6ed84] text-xs">
+                                Espèces répertoriées
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Stock total -->
+                    <div class="flex items-center gap-4 p-5
+                        bg-[#f9f9fc1d]
+                        border border-[#f9f9fc32] rounded-2xl">
+
+                        <div class="flex items-center justify-center
+                            w-12 h-12  rounded-xl
+                            bg-[#b6ed84] text-green-900 text-xl">
+
+                            <i class="fa-solid fa-boxes-stacked"></i>
+
+                        </div>
+
+                        <div class="flex flex-col gap-1 text-white">
+
+                            <p class="text-sm font-medium">Stock total</p>
+
+                            <p id="total-stock" class="text-3xl font-bold">
+                                160
+                            </p>
+
+                            <p class="text-[#b6ed84] text-xs">
+                                Unités disponibles
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Valeur du stock -->
+                    <div class="flex items-center gap-4 p-5
+                        bg-[#f9f9fc1d] 
+                        border border-[#f9f9fc32] rounded-2xl">
+
+                        <div class="flex items-center justify-center
+                            w-12 h-12 rounded-xl
+                            bg-orange-200 text-orange-600 text-xl">
+
+                            <i class="fa-solid fa-coins"></i>
+
+                        </div>
+
+                        <div class="flex flex-col gap-1 text-white">
+
+                            <p class="text-sm font-medium">
+                                Valeur du stock
+                            </p>
+
+                            <p id="total-value" class="text-2xl font-bold">
+                                12 480 DH
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Weather -->
+                <div id="weather"
+                    class="bg-[url('/assets/images/meteo-bg.png')] flex flex-1 min-h-36 bg-cover rounded-2xl border border-[#f9f9fc32] p-5">
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="flex flex-col gap-5 px-4 md:px-8 lg:px-16">
+
+            <!-- Search, Filter & Sort -->
+            <div class="flex flex-col md:flex-row gap-3">
+
+                <!-- Search -->
+                <div class="flex items-center gap-3 bg-[#f9f9fc34] border border-[#f9f9fc39] rounded-full px-5 py-3 text-white">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" id="search" placeholder="Rechercher une plante...">
+                </div>
+
+                <!-- Category -->
+                <div class="flex items-center gap-3 bg-[#f9f9fc2b] border border-[#f9f9fc4c] rounded-full px-5 py-3 text-white">
+                    <i class="fa-solid fa-filter"></i>
+                    <select id="category">
+                        <option value="all" class="bg-[#173b25] text-white">Toutes les catégories</option>
+                        <option value="Aromatique" class="bg-[#173b25] text-white">Aromatique</option>
+                        <option value="Plante d'intérieur" class="bg-[#173b25] text-white">Plante d'intérieur</option>
+                        <option value="Arbre fruitier" class="bg-[#173b25] text-white">Arbre fruitier</option>
+                        <option value="Succulente" class="bg-[#173b25] text-white">Succulente</option>
+
+                    </select>
+
+                </div>
+
+                <!-- Sort -->
+                <div class="flex items-center gap-3 bg-[#f9f9fc2b] border border-[#f9f9fc4c] rounded-full px-5 py-3 text-white">
+                    <i class="fa-solid fa-sort"></i>
+                    <select id="sort" >
+                        <option value="name-asc" class="bg-[#173b25] text-white">Nom (A-Z)</option>
+                        <option value="name-desc" class="bg-[#173b25] text-white">Nom (Z-A)</option>
+                        <option value="price-asc" class="bg-[#173b25] text-white">Prix croissant</option>
+                        <option value="price-desc" class="bg-[#173b25] text-white">Prix décroissant</option>
+                        <option value="stock-asc" class="bg-[#173b25] text-white">Stock croissant</option>
+                        <option value="stock-desc" class="bg-[#173b25] text-white">Stock décroissant</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <!-- Plant Cards -->
+            <div id="cards" class="">
+
+            </div>
+
+        </section>
+
+    </main>
 
     <script type="module" src="./js/main.js"></script>
 </body>
+
 </html>
