@@ -1,10 +1,13 @@
 import {plants} from './api.js'
 import {setPlants , getPlants} from './storage.js'
 
-const saveData = getPlants()
-const allPlants = await plants()
-if (saveData === null) {
+let allPlants = getPlants()
+
+if (allPlants === null) {
+const saveData = await plants()
+allPlants = saveData
 setPlants(allPlants)
-console.log(allPlants)
+console.log(saveData)
 }
+console.log(allPlants)
 
