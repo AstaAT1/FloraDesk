@@ -65,12 +65,9 @@
                         </div>
 
                         <div class="flex flex-col gap-1">
-                            <h2 class="text-2xl font-bold">
+                            <h2 id="modal-title" class="text-2xl font-bold">
                                 Ajouter une plante
                             </h2>
-                            <p class="text-sm text-white/50">
-                                Ajoutez une nouvelle plante à votre inventaire.
-                            </p>
                         </div>
 
                     </div>
@@ -86,7 +83,7 @@
 
                             <input type="text" id="plant-name" name="name" placeholder="Ex. Menthe Verte" class="bg-white/5 border border-white/15
                                rounded-lg p-3 outline-none" required>
-                               <p id="name-error" class="text-red-400 text-sm"></p>
+                            <p id="name-error" class="text-red-400 text-sm"></p>
                         </div>
 
                         <!-- Scientific Name -->
@@ -98,7 +95,7 @@
                             <input type="text" id="scientific-name" name="scientificName"
                                 placeholder="Ex. Mentha spicata" class="bg-white/5 border border-white/15
                                rounded-lg p-3 outline-none " required>
-                               <p id="scientific-error" class="text-red-400 text-sm"></p>
+                            <p id="scientific-error" class="text-red-400 text-sm"></p>
                         </div>
 
                         <!-- Category -->
@@ -134,7 +131,7 @@
 
                                 <input type="text" id="exposition" name="exposition" placeholder="Ex. Mi-ombre" class="w-full bg-white/5 border border-white/15
                                    rounded-lg p-3 outline-none" required>
-                                   <p id="exposition-error" class="text-red-400 text-sm"></p>
+                                <p id="exposition-error" class="text-red-400 text-sm"></p>
                             </div>
 
                             <div class="flex flex-col gap-2 flex-1">
@@ -144,7 +141,7 @@
 
                                 <input type="text" id="watering" name="watering" placeholder="Ex. Fréquent" class="w-full bg-white/5 border border-white/15
                                    rounded-lg p-3 outline-none" required>
-                                   <p id="watering-error" class="text-red-400 text-sm"></p>
+                                <p id="watering-error" class="text-red-400 text-sm"></p>
                             </div>
 
                         </div>
@@ -160,7 +157,7 @@
                                 <input type="number" id="quantity" name="quantity" min="0" step="1" placeholder="Ex. 20"
                                     class="w-full bg-white/5 border border-white/15
                                    rounded-lg p-3 outline-none" required>
-                                   <p id="quantity-error" class="text-red-400 text-sm"></p>
+                                <p id="quantity-error" class="text-red-400 text-sm"></p>
                             </div>
 
                             <div class="flex flex-col gap-2 flex-1">
@@ -182,7 +179,8 @@
                                 URL de l'image
                             </label>
 
-                            <input type="text" id="plant-image" name="image" placeholder="https://..." class="bg-white/5 border border-white/15 rounded-lg p-3 outline-none" required>
+                            <input type="text" id="plant-image" name="image" placeholder="https://..."
+                                class="bg-white/5 border border-white/15 rounded-lg p-3 outline-none" required>
                             <p id="image-error" class="text-red-400 text-sm"></p>
                         </div>
 
@@ -202,7 +200,7 @@
                                rounded-lg px-5 py-3 cursor-pointer">
 
                                 <i class="fa-solid fa-plus"></i>
-                                Ajouter
+                                <span id="submit-text">Ajouter</span>
 
                             </button>
 
