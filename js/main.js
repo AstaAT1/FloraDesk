@@ -3,6 +3,7 @@ import {setPlants , getPlants} from './storage.js'
 import  {affiche} from './ui.js'
 import {searchPlant , filterByCategory , sortPlants} from './filters.js'
 import { price , stock , reference } from './dashboard.js'
+import { initCrud } from './crud.js'
 
 
 const inputSearch = document.querySelector('#search')
@@ -39,15 +40,26 @@ allPlants = saveData
 setPlants(allPlants)
 console.log(saveData)
 }
-affiche(allPlants)
+
 console.log(allPlants)
 
 
 
 
 
-totalReferences.textContent = reference(allPlants)
-totalStock.textContent = stock(allPlants)
-totalValue.textContent = `${price(allPlants)} DH`
+function updateData() {
+    totalReferences.textContent = reference(allPlants)
+    totalStock.textContent = stock(allPlants)
+    totalValue.textContent = `${price(allPlants)} DH`
+}
+
+function refresh() {
+    setPlants(allPlants)
+    applyFilters()
+    updateData()
+}
+applyFilters()
+updateData()
+initCrud(allPlants, refresh)
 
 
