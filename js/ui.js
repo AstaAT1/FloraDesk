@@ -1,4 +1,17 @@
 const cards = document.querySelector('#cards')
+const addPlant = document.querySelector('#add-plant')
+const modal = document.querySelector('#form')
+const cancel = document.querySelector('#cancel')
+const submit = document.querySelector('#submit')
+
+
+addPlant.addEventListener('click', function () {
+    modal.classList.remove('hidden')
+})
+
+cancel.addEventListener('click', function () {
+    modal.classList.add('hidden')
+})
 
 export function affiche(plants) {
     if (plants.length === 0) {
@@ -73,7 +86,16 @@ export function affiche(plants) {
 
         </div>
 
-        <!-- Stock critique -->
+        ${plant.quantity <= 5 ? `
+    <div class="flex items-center gap-2 bg-red-500/10
+                border border-red-400/30 text-red-300
+                rounded-lg p-2 text-sm">
+
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        Stock critique
+
+    </div>
+    ` : ""}
 
     </div>
 
