@@ -5,9 +5,13 @@ const cancel = document.querySelector('#cancel')
 const modalTitle = document.querySelector('#modal-title')
 const submitText = document.querySelector('#submit-text')
 const addPlant = document.querySelector('#add-plant')
+const deleteModal = document.querySelector('#delete-modal')
+const deleteCancel = document.querySelector('#delete-cancel')
+const deleteConfirm = document.querySelector('#delete-confirm')
 
 export function initCrud(plants, refresh) {
     let selectedPlant = null
+    let selectedIndex = -1
 
     const cards = document.querySelector('#cards')
     const modal = document.querySelector('#form')
@@ -39,6 +43,22 @@ export function initCrud(plants, refresh) {
         modalTitle.textContent = "Modifier une plante"
         submitText.textContent = "Enregistrer"
         modal.classList.remove('hidden')
+    })
+    cards.addEventListener('click', function (event) {
+
+        const btn = event.target.closest('.delete-btn')
+
+        if (!btn) {
+            return
+        }
+
+        const id = btn.dataset.id
+        const index = plants.findIndex(plant => plant.id === id)
+        if (index === -1) {
+            return
+        }
+        selectedIndex = index
+        deleteModal.classList.remove('hidden')
     })
     addPlant.addEventListener('click', function () {
         selectedPlant = null
@@ -93,6 +113,20 @@ export function initCrud(plants, refresh) {
     cancel.addEventListener('click', function () {
         selectedPlant = null
         form.reset()
+    })
+    deleteConfirm.addEventListener('click', function () {
+        if (selectedIndex === -1) {
+            return
+        }
+
+        plants.splice(selectedIndex, 1)
+        selectedIndex = -1
+        refresh()
+        deleteModal.classList.add('hidden')
+    })
+    deleteCancel.addEventListener('click', function () {
+        selectedIndex = -1
+        deleteModal.classList.add('hidden')
     })
 
 }
