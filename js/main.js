@@ -1,4 +1,5 @@
 import {plants} from './api.js'
+import { displayWeather , initWeather} from './weather.js'
 import {setPlants , getPlants} from './storage.js'
 import  {affiche} from './ui.js'
 import {searchPlant , filterByCategory , sortPlants} from './filters.js'
@@ -62,4 +63,6 @@ applyFilters()
 updateData()
 initCrud(allPlants, refresh)
 
+displayWeather("Safi")
+initWeather()
 
