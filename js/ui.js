@@ -28,7 +28,7 @@ export function affiche(plants) {
     }
     cards.innerHTML = plants.map(function (plant) {
         return ` 
-        <div class="flex flex-col gap-3 p-3
+        <div class="plant-card flex flex-col gap-3 p-3
             w-full md:w-[48%] xl:w-[24%]
             bg-[#f9f9fc1d] border border-[#f9f9fc32]
             rounded-2xl text-white">

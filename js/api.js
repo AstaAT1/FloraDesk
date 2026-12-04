@@ -29,6 +29,7 @@ export async function getCoordinates(city) {
         if (!data.results || data.results.length === 0) {
             throw new Error("Ville introuvable")
         }
+        console.log(data.results)
 
         const coordinates = {
             latitude: data.results[0].latitude,
@@ -53,6 +54,8 @@ export async function getWeather(latitude, longitude) {
         }
 
         const data = await response.json()
+        console.log(data);
+        
 
         const weather = {
             temperature: data.current.temperature_2m,

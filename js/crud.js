@@ -44,6 +44,7 @@ export function initCrud(plants, refresh) {
         submitText.textContent = "Enregistrer"
         modal.classList.remove('hidden')
     })
+
     cards.addEventListener('click', function (event) {
 
         const btn = event.target.closest('.delete-btn')

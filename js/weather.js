@@ -19,15 +19,13 @@ export async function displayWeather(city) {
 
         const coordinates = await getCoordinates(city)
 
-        const weather = await getWeather(
-            coordinates.latitude,
-            coordinates.longitude
-        )
+        const weather = await getWeather(coordinates.latitude, coordinates.longitude)
 
         temperature.textContent = weather.temperature
         windSpeed.textContent = weather.windSpeed
         precipitation.textContent = weather.precipitation
         weatherCity.textContent = city
+        console.log(weather)
 
         if (weather.precipitation > 0) {
             weatherAdvice.textContent = "Réduisez l'arrosage des plantes extérieures."
