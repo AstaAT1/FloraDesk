@@ -20,7 +20,7 @@ const imageError = document.querySelector('#image-error')
 const formStatus = document.querySelector('#form-status')
 
 // Regex
-const regexName = /^[a-zA-Z\s]{3,30}$/
+const regexName = /^[a-zA-ZÀ-Ÿ\s]{3,30}$/
 const regexText = /^[a-zA-ZÀ-Ÿ\s-]{2,40}$/
 const regexQuantity = /^\d+$/
 const regexPrice = /^\d+(\.\d+)?$/
