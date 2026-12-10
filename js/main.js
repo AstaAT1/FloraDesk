@@ -5,6 +5,7 @@ import  {affiche} from './ui.js'
 import {searchPlant , filterByCategory , sortPlants} from './filters.js'
 import { price , stock , reference } from './dashboard.js'
 import { initCrud } from './crud.js'
+import { exportCSV } from './csv.js'
 
 
 const inputSearch = document.querySelector('#search')
@@ -66,3 +67,8 @@ initCrud(allPlants, refresh)
 displayWeather("Safi")
 initWeather()
 
+const exportButton = document.querySelector('#export-csv')
+
+exportButton.addEventListener('click', function () {
+    exportCSV(allPlants)
+})

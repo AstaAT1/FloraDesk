@@ -20,6 +20,21 @@ return total
 
 // -------------------------- //
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 const plants = [
     { name: "Rose", quantity: 3, price: 20 },
     { name: "Menthe", quantity: 15, price: 30 },

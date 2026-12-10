@@ -127,6 +127,19 @@ export function affiche(plants) {
 
             </button>
 
+                    <button type="button"
+                    data-id="${plant.id}" 
+                    ${plant.fav ? false : true}
+                    
+                    class="fav-btn flex flex-1 items-center
+                           justify-center gap-2 py-2 rounded-lg
+                           bg-blue-500/10 border border-blue-400/30
+                           text-blue-300 text-sm cursor-pointer">
+
+                favorite
+
+            </button>
+
         </div>
     </div>
 

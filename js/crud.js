@@ -16,6 +16,7 @@ export function initCrud(plants, refresh) {
     const cards = document.querySelector('#cards')
     const modal = document.querySelector('#form')
 
+
     cards.addEventListener('click', function (event) {
         const btn = event.target.closest('.edit-btn')
 
